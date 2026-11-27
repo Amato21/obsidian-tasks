@@ -1,5 +1,7 @@
 import * as chrono from 'chrono-node';
 import { TaskRegularExpressions } from 'Task/TaskRegularExpressions';
+import { i18n } from 'i18n/i18n';
+import { dateFieldLongName } from 'i18n/TaskFieldNames';
 
 export function compareByDate(a: moment.Moment | null, b: moment.Moment | null): -1 | 0 | 1 {
     if (a !== null && b === null) {
@@ -106,43 +108,63 @@ export function preserveTime(targetDate: moment.Moment, sourceDate: moment.Momen
         may collapse in to a single case.
 */
 
+type EditableDateFieldName = 'created' | 'start' | 'scheduled' | 'due' | 'done' | 'cancelled';
+
 /**
- * Parse and return the entered value for a date field.
+ * Parse the entered value for a date field.
  * @param fieldName
  * @param typedDate - what the user has entered, such as '2023-01-23' or 'tomorrow'
  * @param forwardDate
- * @returns the parsed date string. Includes "invalid" if {@code typedDate} was invalid.
+ * @returns the text to display (the parsed date, or a translated message),
+ *          and whether {@code typedDate} was valid. An empty value is valid.
  */
 function parseTypedDateForDisplay(
-    fieldName: 'created' | 'start' | 'scheduled' | 'due' | 'done' | 'cancelled',
+    fieldName: EditableDateFieldName,
     typedDate: string,
     forwardDate: Date | undefined = undefined,
-): string {
+): { parsedDate: string; isDateValid: boolean } {
+    const field = dateFieldLongName(`${fieldName}Date`);
     if (!typedDate) {
-        return `<i>no ${fieldName} date</i>`;
+        return { parsedDate: `<i>${i18n.t('modals.editTask.dates.noDate', { field })}</i>`, isDateValid: true };
     }
     const parsed = chrono.parseDate(typedDate, forwardDate, {
         forwardDate: forwardDate != undefined,
     });
     if (parsed !== null) {
-        return window.moment(parsed).format('YYYY-MM-DD');
+        return { parsedDate: window.moment(parsed).format('YYYY-MM-DD'), isDateValid: true };
     }
-    return `<i>invalid ${fieldName} date</i>`;
+    return { parsedDate: `<i>${i18n.t('modals.editTask.dates.invalidDate', { field })}</i>`, isDateValid: false };
 }
 
 /**
  * Like {@link parseTypedDateForDisplay} but also accounts for the 'Only future dates' setting.
  * @param fieldName
  * @param typedDate - what the user has entered, such as '2023-01-23' or 'tomorrow'
- * @returns the parsed date string. Includes "invalid" if {@code typedDate} was invalid.
  * @param forwardOnly
+ * @returns the text to display, and whether {@code typedDate} was valid.
+ *          Use {@code isDateValid} rather than looking for words in the text, which is translated.
+ */
+export function parseTypedDateForEditing(
+    fieldName: EditableDateFieldName,
+    typedDate: string,
+    forwardOnly: boolean,
+): { parsedDate: string; isDateValid: boolean } {
+    return parseTypedDateForDisplay(fieldName, typedDate, forwardOnly ? new Date() : undefined);
+}
+
+/**
+ * Like {@link parseTypedDateForEditing}, but only returns the text to display.
+ * @param fieldName
+ * @param typedDate - what the user has entered, such as '2023-01-23' or 'tomorrow'
+ * @param forwardOnly
+ * @returns the parsed date string, or a translated message if there is no date or it is invalid.
  */
 export function parseTypedDateForDisplayUsingFutureDate(
-    fieldName: 'start' | 'scheduled' | 'due' | 'done' | 'created' | 'cancelled',
+    fieldName: EditableDateFieldName,
     typedDate: string,
     forwardOnly: boolean,
 ): string {
-    return parseTypedDateForDisplay(fieldName, typedDate, forwardOnly ? new Date() : undefined);
+    return parseTypedDateForEditing(fieldName, typedDate, forwardOnly).parsedDate;
 }
 
 /**

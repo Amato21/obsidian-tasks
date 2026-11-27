@@ -13,6 +13,15 @@ So far, these parts of Tasks are translated:
 - the [[Settings]] pane
 - the [[Editing a Status|status editing]] modal
 - the [[Check your Statuses]] report
+- the names of Tasks' commands
+- the [[Create or edit Task]] modal, and its options for hiding and reordering fields
+- the right-click menus for [[Toggling and Editing Statuses|statuses]], priorities and [[Editing Dates|dates]], and the [[Postponing|postpone button]]
+- the tooltips in Tasks search results
+
+Some text is deliberately not translated, because it is part of the Tasks syntax that is written in your notes:
+
+- dates and recurrence rules that you type, such as `tomorrow` or `every day when done`
+- the [[Auto-Suggest]] menu, which matches what you type
 
 We will gradually translate more parts of Tasks in future releases.
 

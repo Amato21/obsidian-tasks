@@ -14,6 +14,8 @@ import { SetPriority, ShiftPriority } from 'ui/EditInstructions/PriorityInstruct
 import { SetStatus } from 'ui/EditInstructions/StatusInstructions';
 import { editModalFieldName, splitLabelAtAccessKey } from 'ui/EditTaskText';
 import { durationText } from 'i18n/TaskFieldNames';
+import { parseTypedDateForEditing } from 'DateTime/DateTools';
+import { EditableTask } from 'ui/EditableTask';
 import { TaskBuilder } from '../TestingTools/TaskBuilder';
 
 window.moment = moment;
@@ -127,6 +129,62 @@ describe('French translations', () => {
         );
         expect(new SetPriority(Priority.Highest).commandId()).toEqual('set-priority-to-highest');
         expect(new SetStatus(Status.DONE).instructionDisplayName()).toEqual('Changer le statut en : [x] Done');
+    });
+});
+
+describe('Edit Task modal previews', () => {
+    function recurrencePreview(line: string) {
+        const task = new TaskBuilder().description(line).build();
+        const editableTask = EditableTask.fromTask(task, [task]);
+        return editableTask;
+    }
+
+    it('should report date validity separately from the translated text', async () => {
+        await i18next.changeLanguage('de'); // has no translation yet, so falls back to English text
+        expect(parseTypedDateForEditing('due', 'not a date', false)).toEqual({
+            parsedDate: '<i>invalid due date</i>',
+            isDateValid: false,
+        });
+
+        await i18next.changeLanguage('fr');
+        expect(parseTypedDateForEditing('due', '', false)).toEqual({
+            parsedDate: "<i>aucune date d'échéance</i>",
+            isDateValid: true,
+        });
+        expect(parseTypedDateForEditing('scheduled', 'not a date', false)).toEqual({
+            parsedDate: '<i>date planifiée invalide</i>',
+            isDateValid: false,
+        });
+        expect(parseTypedDateForEditing('start', '2023-12-25', false)).toEqual({
+            parsedDate: '2023-12-25',
+            isDateValid: true,
+        });
+    });
+
+    it('should translate the recurrence preview, but not the recurrence rule itself', async () => {
+        await i18next.changeLanguage('fr');
+        const editableTask = recurrencePreview('task');
+
+        expect(editableTask.parseAndValidateRecurrence()).toEqual({
+            parsedRecurrence: '<i>non récurrente</>',
+            isRecurrenceValid: true,
+        });
+
+        editableTask.recurrenceRule = 'thisIsWrong';
+        expect(editableTask.parseAndValidateRecurrence().parsedRecurrence).toEqual(
+            '<i>règle de récurrence invalide</i>',
+        );
+
+        editableTask.recurrenceRule = 'every day';
+        expect(editableTask.parseAndValidateRecurrence().parsedRecurrence).toEqual(
+            "<i>date d'échéance, planifiée ou de début requise</i>",
+        );
+
+        editableTask.dueDate = '2023-12-25';
+        expect(editableTask.parseAndValidateRecurrence()).toEqual({
+            parsedRecurrence: 'every day',
+            isRecurrenceValid: true,
+        });
     });
 });
 

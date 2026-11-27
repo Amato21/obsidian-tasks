@@ -1,6 +1,6 @@
 <script lang="ts">
     import { doAutocomplete } from '../DateTime/DateAbbreviations';
-    import { parseTypedDateForDisplayUsingFutureDate } from '../DateTime/DateTools';
+    import { parseTypedDateForEditing } from '../DateTime/DateTools';
     import { dateFieldShortName } from '../i18n/TaskFieldNames';
     import { labelContentWithAccessKey } from './EditTaskHelpers';
     import { editTaskText } from './EditTaskText';
@@ -22,8 +22,7 @@
         if (autocompletedDate !== date) {
             date = autocompletedDate;
         }
-        parsedDate = parseTypedDateForDisplayUsingFutureDate(id, date, forwardOnly);
-        isDateValid = !parsedDate.includes('invalid');
+        ({ parsedDate, isDateValid } = parseTypedDateForEditing(id, date, forwardOnly));
         if (isDateValid) {
             pickedDate = parsedDate;
         }

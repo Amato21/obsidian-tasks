@@ -133,6 +133,8 @@
     },
     "editTask": {
       "dates": {
+        "invalidDate": "",
+        "noDate": "",
         "onlyFutureDates": "",
         "placeholder": ""
       },
@@ -156,7 +158,10 @@
         "label": ""
       },
       "recurrence": {
+        "happensDateRequired": "",
+        "invalidRule": "",
         "label": "",
+        "notRecurring": "",
         "placeholder": ""
       },
       "status": {

@@ -10,6 +10,7 @@ import { Recurrence } from 'Task/Recurrence';
 import { Task } from 'Task/Task';
 import { addDependencyToParent, ensureTaskHasId, generateUniqueId, removeDependency } from 'Task/TaskDependency';
 import { StatusType } from 'Statuses/StatusConfiguration';
+import { i18n } from 'i18n/i18n';
 
 /**
  * {@link Task} objects are immutable. This class allows to create a mutable object from a {@link Task}, apply the edits,
@@ -258,7 +259,10 @@ export class EditableTask {
     public parseAndValidateRecurrence() {
         // NEW_TASK_FIELD_EDIT_REQUIRED
         if (!this.recurrenceRule) {
-            return { parsedRecurrence: '<i>not recurring</>', isRecurrenceValid: true };
+            return {
+                parsedRecurrence: `<i>${i18n.t('modals.editTask.recurrence.notRecurring')}</>`,
+                isRecurrenceValid: true,
+            };
         }
 
         const recurrenceFromText = Recurrence.fromText({
@@ -268,14 +272,20 @@ export class EditableTask {
         })?.toText();
 
         if (!recurrenceFromText) {
-            return { parsedRecurrence: '<i>invalid recurrence rule</i>', isRecurrenceValid: false };
+            return {
+                parsedRecurrence: `<i>${i18n.t('modals.editTask.recurrence.invalidRule')}</i>`,
+                isRecurrenceValid: false,
+            };
         }
 
         if (this.startDate || this.scheduledDate || this.dueDate) {
             return { parsedRecurrence: recurrenceFromText, isRecurrenceValid: true };
         }
 
-        return { parsedRecurrence: '<i>due, scheduled or start date required</i>', isRecurrenceValid: false };
+        return {
+            parsedRecurrence: `<i>${i18n.t('modals.editTask.recurrence.happensDateRequired')}</i>`,
+            isRecurrenceValid: false,
+        };
     }
 }
 

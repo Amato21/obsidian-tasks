@@ -141,6 +141,8 @@
     },
     "editTask": {
       "dates": {
+        "invalidDate": "{{field}} invalide",
+        "noDate": "aucune {{field}}",
         "onlyFutureDates": "Dates futures uniquement :",
         "placeholder": "Essayez « Mon » ou « tm » puis espace"
       },
@@ -164,7 +166,10 @@
         "label": "Priorité"
       },
       "recurrence": {
+        "happensDateRequired": "date d'échéance, planifiée ou de début requise",
+        "invalidRule": "règle de récurrence invalide",
         "label": "Récurrence",
+        "notRecurring": "non récurrente",
         "placeholder": "Essayez « every day when done »"
       },
       "status": {

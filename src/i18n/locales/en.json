@@ -133,6 +133,8 @@
     },
     "editTask": {
       "dates": {
+        "invalidDate": "invalid {{field}}",
+        "noDate": "no {{field}}",
         "onlyFutureDates": "Only future dates:",
         "placeholder": "Try 'Mon' or 'tm' then space"
       },
@@ -156,7 +158,10 @@
         "label": "Priority"
       },
       "recurrence": {
+        "happensDateRequired": "due, scheduled or start date required",
+        "invalidRule": "invalid recurrence rule",
         "label": "Recurs",
+        "notRecurring": "not recurring",
         "placeholder": "Try 'every day when done'"
       },
       "status": {
