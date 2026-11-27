@@ -148,12 +148,12 @@
       },
       "dependencies": {
         "afterThis": {
-          "label": "Bloque",
-          "placeholder": "Rechercher les tâches qui attendent que celle-ci soit terminée..."
+          "label": "Après cette tâche",
+          "placeholder": "Rechercher les tâches à faire après celle-ci..."
         },
         "beforeThis": {
-          "label": "Bloquée par",
-          "placeholder": "Rechercher les tâches dont dépend la tâche modifiée..."
+          "label": "Avant cette tâche",
+          "placeholder": "Rechercher les tâches à terminer avant celle-ci..."
         },
         "disabledWhenNoTasks": "Les champs de dépendances sont désactivés quand le coffre ne contient aucune tâche",
         "searchPlaceholder": "Tapez pour rechercher..."
@@ -519,8 +519,8 @@
     }
   },
   "taskFields": {
-    "afterThis": "Bloque",
-    "beforeThis": "Bloquée par",
+    "afterThis": "Après cette tâche",
+    "beforeThis": "Avant cette tâche",
     "cancelled": "Date d'annulation",
     "created": "Date de création",
     "done": "Date de réalisation",
