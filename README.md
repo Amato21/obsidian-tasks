@@ -2,7 +2,7 @@
 
 Version non officielle du plugin Tasks 8.7.0, avec l'interface traduite en français.
 
-Compilée à partir du commit 9f448ac de la branche [`i18n-edit-modal-menus-commands`](https://github.com/Amato21/obsidian-tasks/tree/i18n-edit-modal-menus-commands).
+Compilée à partir du commit 07bdaea de la branche [`i18n-edit-modal-menus-commands`](https://github.com/Amato21/obsidian-tasks/tree/i18n-edit-modal-menus-commands).
 
 ## Ce qui est traduit en plus de la version officielle
 
