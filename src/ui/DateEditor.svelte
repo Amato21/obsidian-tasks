@@ -1,7 +1,9 @@
 <script lang="ts">
     import { doAutocomplete } from '../DateTime/DateAbbreviations';
     import { parseTypedDateForDisplayUsingFutureDate } from '../DateTime/DateTools';
+    import { dateFieldShortName } from '../i18n/TaskFieldNames';
     import { labelContentWithAccessKey } from './EditTaskHelpers';
+    import { editTaskText } from './EditTaskText';
 
     export let id: 'start' | 'scheduled' | 'due' | 'done' | 'created' | 'cancelled';
     export let dateSymbol: string;
@@ -35,10 +37,11 @@
     }
 
     // 'weekend' abbreviation omitted due to lack of space.
-    const datePlaceholder = "Try 'Mon' or 'tm' then space";
+    const datePlaceholder = editTaskText().datePlaceholder;
+    const label = dateFieldShortName(`${id}Date`);
 </script>
 
-<label for={id}>{@html labelContentWithAccessKey(id, accesskey)}</label>
+<label for={id}>{@html labelContentWithAccessKey(label, accesskey)}</label>
 <!-- svelte-ignore a11y-accesskey -->
 <input
     bind:value={date}

@@ -1,5 +1,12 @@
 {
+  "commands": {
+    "addQueryFileDefaultsProperties": "",
+    "createOrEditTask": "",
+    "quickSearch": "",
+    "toggleTaskDone": ""
+  },
   "common": {
+    "apply": "",
     "cancel": "Hủy",
     "edit": "Chỉnh sửa",
     "moreInfo": "Thông tin thêm",
@@ -7,9 +14,72 @@
     "reload": "Tải lại",
     "save": "Lưu"
   },
+  "dateFields": {
+    "long": {
+      "cancelled": "",
+      "created": "",
+      "done": "",
+      "due": "",
+      "scheduled": "",
+      "start": ""
+    },
+    "short": {
+      "cancelled": "",
+      "created": "",
+      "done": "",
+      "due": "",
+      "scheduled": "",
+      "start": ""
+    }
+  },
+  "datePicker": {
+    "clear": "",
+    "today": ""
+  },
+  "durations": {
+    "backward": {
+      "day_other": "",
+      "month_other": "",
+      "week_other": "",
+      "year_other": ""
+    },
+    "forward": {
+      "day_other": "",
+      "month_other": "",
+      "week_other": "",
+      "year_other": ""
+    }
+  },
   "main": {
     "loadingPlugin": "Đang tải plugin: {{name}} v{{version}}",
     "unloadingPlugin": "Đang gỡ plugin: {{name}} v{{version}}"
+  },
+  "menus": {
+    "dates": {
+      "backdate": "",
+      "cannotRemoveInferredScheduledDate": "",
+      "postpone": "",
+      "relativeToToday": {
+        "inFuture": "",
+        "inPast": "",
+        "today": "",
+        "tomorrow": "",
+        "yesterday": ""
+      },
+      "remove": "",
+      "setDate": ""
+    },
+    "postpone": {
+      "buttonTooltip": ""
+    },
+    "priority": {
+      "changeTo": "",
+      "decrease": "",
+      "increase": ""
+    },
+    "status": {
+      "changeTo": ""
+    }
   },
   "modals": {
     "customStatusModal": {
@@ -52,6 +122,45 @@
         "placeholder": "not done\npath includes Work"
       },
       "title": "Chỉnh sửa preset"
+    },
+    "editTask": {
+      "dates": {
+        "onlyFutureDates": "",
+        "placeholder": ""
+      },
+      "dependencies": {
+        "afterThis": {
+          "label": "",
+          "placeholder": ""
+        },
+        "beforeThis": {
+          "label": "",
+          "placeholder": ""
+        },
+        "disabledWhenNoTasks": "",
+        "searchPlaceholder": ""
+      },
+      "description": {
+        "label": "",
+        "placeholder": ""
+      },
+      "priority": {
+        "label": ""
+      },
+      "recurrence": {
+        "label": "",
+        "placeholder": ""
+      },
+      "status": {
+        "label": ""
+      },
+      "title": ""
+    },
+    "editTaskOptions": {
+      "dragToRearrange": "",
+      "dragToRearrangeGroup": "",
+      "resetOrder": "",
+      "title": ""
     }
   },
   "notices": {
@@ -63,7 +172,29 @@
       "line4": "Để hoàn thành tác vụ đúng cách:",
       "line5": "1. Hoàn tác thay đổi hộp kiểm của bạn.",
       "line6": "2. Sau đó, hãy nhấp vào dòng tác vụ và chạy lệnh \"{{commandName}}\", hoặc chuyển sang Reading View và nhấp vào hộp kiểm ở đó."
+    },
+    "postpone": {
+      "dateChanged": "",
+      "dateRemoved": "",
+      "requiresDate": ""
+    },
+    "queryFileDefaults": {
+      "allPropertiesPresent": "",
+      "propertiesUpdated": ""
     }
+  },
+  "priorities": {
+    "high": "",
+    "highest": "",
+    "low": "",
+    "lowest": "",
+    "medium": "",
+    "normal": ""
+  },
+  "queryResults": {
+    "clickToEditDate": "",
+    "editTask": "",
+    "rightClickForOptions": ""
   },
   "reports": {
     "statusRegistry": {
@@ -367,8 +498,16 @@
     }
   },
   "taskFields": {
+    "afterThis": "",
+    "beforeThis": "",
+    "cancelled": "",
+    "created": "",
+    "done": "",
     "due": "Đến hạn",
+    "priority": "",
+    "recurrence": "",
     "scheduled": "Đã lên lịch",
-    "start": "Bắt đầu"
+    "start": "Bắt đầu",
+    "status": ""
   }
 }

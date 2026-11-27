@@ -1,5 +1,6 @@
 import { type App, Notice, type TFile } from 'obsidian';
 import { QueryFileDefaults } from 'Query/QueryFileDefaults';
+import { i18n } from 'i18n/i18n';
 
 export async function ensureQueryFileDefaultsInFrontmatter(app: App, file: TFile) {
     await app.fileManager.processFrontMatter(file, (frontmatter: Record<string, unknown>) => {
@@ -13,9 +14,9 @@ export async function ensureQueryFileDefaultsInFrontmatter(app: App, file: TFile
         });
 
         if (!updated) {
-            new Notice('All supported properties are already present.');
+            new Notice(i18n.t('notices.queryFileDefaults.allPropertiesPresent'));
         } else {
-            new Notice('Properties updated successfully.');
+            new Notice(i18n.t('notices.queryFileDefaults.propertiesUpdated'));
         }
     });
 }

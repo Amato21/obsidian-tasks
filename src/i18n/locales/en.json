@@ -1,5 +1,12 @@
 {
+  "commands": {
+    "addQueryFileDefaultsProperties": "Add all Query File Defaults properties",
+    "createOrEditTask": "Create or edit task",
+    "quickSearch": "Quick search",
+    "toggleTaskDone": "Toggle task done"
+  },
   "common": {
+    "apply": "Apply",
     "cancel": "Cancel",
     "edit": "Edit",
     "moreInfo": "More info",
@@ -7,9 +14,80 @@
     "reload": "Reload",
     "save": "Save"
   },
+  "dateFields": {
+    "long": {
+      "cancelled": "cancelled date",
+      "created": "created date",
+      "done": "done date",
+      "due": "due date",
+      "scheduled": "scheduled date",
+      "start": "start date"
+    },
+    "short": {
+      "cancelled": "Cancelled",
+      "created": "Created",
+      "done": "Done",
+      "due": "Due",
+      "scheduled": "Scheduled",
+      "start": "Start"
+    }
+  },
+  "datePicker": {
+    "clear": "Clear",
+    "today": "Today"
+  },
+  "durations": {
+    "backward": {
+      "day_one": "1 day",
+      "day_other": "{{count}} days",
+      "month_one": "1 month",
+      "month_other": "{{count}} months",
+      "week_one": "1 week",
+      "week_other": "{{count}} weeks",
+      "year_one": "1 year",
+      "year_other": "{{count}} years"
+    },
+    "forward": {
+      "day_one": "a day",
+      "day_other": "{{count}} days",
+      "month_one": "a month",
+      "month_other": "{{count}} months",
+      "week_one": "a week",
+      "week_other": "{{count}} weeks",
+      "year_one": "a year",
+      "year_other": "{{count}} years"
+    }
+  },
   "main": {
     "loadingPlugin": "Loading plugin: {{name}} v{{version}}",
     "unloadingPlugin": "Unloading plugin: {{name}} v{{version}}"
+  },
+  "menus": {
+    "dates": {
+      "backdate": "Backdate {{field}} by {{duration}}, to {{date}}",
+      "cannotRemoveInferredScheduledDate": "Cannot remove inferred scheduled date",
+      "postpone": "Postpone {{field}} by {{duration}}, to {{date}}",
+      "relativeToToday": {
+        "inFuture": "{{field}} in {{duration}}, on {{date}}",
+        "inPast": "{{field}} {{duration}} ago, on {{date}}",
+        "today": "{{field}} today, on {{date}}",
+        "tomorrow": "{{field}} tomorrow, on {{date}}",
+        "yesterday": "{{field}} yesterday, on {{date}}"
+      },
+      "remove": "Remove {{field}}",
+      "setDate": "Set Date: {{date}}"
+    },
+    "postpone": {
+      "buttonTooltip": "ℹ️ {{title}} (right-click for more options)"
+    },
+    "priority": {
+      "changeTo": "Change Priority to: {{priority}}",
+      "decrease": "Decrease Priority",
+      "increase": "Increase Priority"
+    },
+    "status": {
+      "changeTo": "Change status to: [{{symbol}}] {{name}}"
+    }
   },
   "modals": {
     "customStatusModal": {
@@ -52,6 +130,45 @@
         "placeholder": "not done\npath includes Work"
       },
       "title": "Edit preset"
+    },
+    "editTask": {
+      "dates": {
+        "onlyFutureDates": "Only future dates:",
+        "placeholder": "Try 'Mon' or 'tm' then space"
+      },
+      "dependencies": {
+        "afterThis": {
+          "label": "After this",
+          "placeholder": "Search for tasks that depend on this task being done..."
+        },
+        "beforeThis": {
+          "label": "Before this",
+          "placeholder": "Search for tasks that the task being edited depends on..."
+        },
+        "disabledWhenNoTasks": "Blocking and blocked by fields are disabled when vault tasks is empty",
+        "searchPlaceholder": "Type to search..."
+      },
+      "description": {
+        "label": "Description",
+        "placeholder": "Take out the trash"
+      },
+      "priority": {
+        "label": "Priority"
+      },
+      "recurrence": {
+        "label": "Recurs",
+        "placeholder": "Try 'every day when done'"
+      },
+      "status": {
+        "label": "Status"
+      },
+      "title": "Create or edit Task"
+    },
+    "editTaskOptions": {
+      "dragToRearrange": "Drag to rearrange",
+      "dragToRearrangeGroup": "Drag to rearrange group",
+      "resetOrder": "Reset order",
+      "title": "Hide and reorder fields"
     }
   },
   "notices": {
@@ -63,7 +180,29 @@
       "line4": "To complete the task correctly:",
       "line5": "1. Undo your checkbox change.",
       "line6": "2. Then either click the task line and run the \"{{commandName}}\" command, or switch to Reading View and click the checkbox there."
+    },
+    "postpone": {
+      "dateChanged": "Task's {{field}} changed to {{date}}",
+      "dateRemoved": "Task's {{field}} removed",
+      "requiresDate": "⚠️ Postponement requires a date: due, scheduled or start."
+    },
+    "queryFileDefaults": {
+      "allPropertiesPresent": "All supported properties are already present.",
+      "propertiesUpdated": "Properties updated successfully."
     }
+  },
+  "priorities": {
+    "high": "High",
+    "highest": "Highest",
+    "low": "Low",
+    "lowest": "Lowest",
+    "medium": "Medium",
+    "normal": "Normal"
+  },
+  "queryResults": {
+    "clickToEditDate": "Click to edit {{field}}, Right-click for more options",
+    "editTask": "Edit task",
+    "rightClickForOptions": "Right-click for options"
   },
   "reports": {
     "statusRegistry": {
@@ -367,8 +506,16 @@
     }
   },
   "taskFields": {
+    "afterThis": "After this",
+    "beforeThis": "Before this",
+    "cancelled": "Cancelled",
+    "created": "Created",
+    "done": "Done",
     "due": "Due",
+    "priority": "Priority",
+    "recurrence": "Recurrence",
     "scheduled": "Scheduled",
-    "start": "Start"
+    "start": "Start",
+    "status": "Status"
   }
 }

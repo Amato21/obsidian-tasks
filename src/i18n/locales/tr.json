@@ -1,5 +1,12 @@
 {
+  "commands": {
+    "addQueryFileDefaultsProperties": "",
+    "createOrEditTask": "",
+    "quickSearch": "",
+    "toggleTaskDone": ""
+  },
   "common": {
+    "apply": "",
     "cancel": "İptal",
     "edit": "Düzenle",
     "moreInfo": "Daha fazla bilgi",
@@ -7,9 +14,80 @@
     "reload": "Yeniden yükle",
     "save": "Kaydet"
   },
+  "dateFields": {
+    "long": {
+      "cancelled": "",
+      "created": "",
+      "done": "",
+      "due": "",
+      "scheduled": "",
+      "start": ""
+    },
+    "short": {
+      "cancelled": "",
+      "created": "",
+      "done": "",
+      "due": "",
+      "scheduled": "",
+      "start": ""
+    }
+  },
+  "datePicker": {
+    "clear": "",
+    "today": ""
+  },
+  "durations": {
+    "backward": {
+      "day_one": "",
+      "day_other": "",
+      "month_one": "",
+      "month_other": "",
+      "week_one": "",
+      "week_other": "",
+      "year_one": "",
+      "year_other": ""
+    },
+    "forward": {
+      "day_one": "",
+      "day_other": "",
+      "month_one": "",
+      "month_other": "",
+      "week_one": "",
+      "week_other": "",
+      "year_one": "",
+      "year_other": ""
+    }
+  },
   "main": {
     "loadingPlugin": "Eklenti yükleniyor: {{name}} v{{version}}",
     "unloadingPlugin": "Eklenti kaldırılıyor: {{name}} v{{version}}"
+  },
+  "menus": {
+    "dates": {
+      "backdate": "",
+      "cannotRemoveInferredScheduledDate": "",
+      "postpone": "",
+      "relativeToToday": {
+        "inFuture": "",
+        "inPast": "",
+        "today": "",
+        "tomorrow": "",
+        "yesterday": ""
+      },
+      "remove": "",
+      "setDate": ""
+    },
+    "postpone": {
+      "buttonTooltip": ""
+    },
+    "priority": {
+      "changeTo": "",
+      "decrease": "",
+      "increase": ""
+    },
+    "status": {
+      "changeTo": ""
+    }
   },
   "modals": {
     "customStatusModal": {
@@ -52,6 +130,45 @@
         "placeholder": "not done\npath includes Work"
       },
       "title": "Ön ayarı düzenle"
+    },
+    "editTask": {
+      "dates": {
+        "onlyFutureDates": "",
+        "placeholder": ""
+      },
+      "dependencies": {
+        "afterThis": {
+          "label": "",
+          "placeholder": ""
+        },
+        "beforeThis": {
+          "label": "",
+          "placeholder": ""
+        },
+        "disabledWhenNoTasks": "",
+        "searchPlaceholder": ""
+      },
+      "description": {
+        "label": "",
+        "placeholder": ""
+      },
+      "priority": {
+        "label": ""
+      },
+      "recurrence": {
+        "label": "",
+        "placeholder": ""
+      },
+      "status": {
+        "label": ""
+      },
+      "title": ""
+    },
+    "editTaskOptions": {
+      "dragToRearrange": "",
+      "dragToRearrangeGroup": "",
+      "resetOrder": "",
+      "title": ""
     }
   },
   "notices": {
@@ -63,7 +180,29 @@
       "line4": "Görevi doğru şekilde tamamlamak için:",
       "line5": "1. Onay kutusu değişikliğinizi geri alın.",
       "line6": "2. Ardından görev satırına tıklayıp \"{{commandName}}\" komutunu çalıştırın veya Okuma Görünümü'ne geçip onay kutusuna orada tıklayın."
+    },
+    "postpone": {
+      "dateChanged": "",
+      "dateRemoved": "",
+      "requiresDate": ""
+    },
+    "queryFileDefaults": {
+      "allPropertiesPresent": "",
+      "propertiesUpdated": ""
     }
+  },
+  "priorities": {
+    "high": "",
+    "highest": "",
+    "low": "",
+    "lowest": "",
+    "medium": "",
+    "normal": ""
+  },
+  "queryResults": {
+    "clickToEditDate": "",
+    "editTask": "",
+    "rightClickForOptions": ""
   },
   "reports": {
     "statusRegistry": {
@@ -367,8 +506,16 @@
     }
   },
   "taskFields": {
+    "afterThis": "",
+    "beforeThis": "",
+    "cancelled": "",
+    "created": "",
+    "done": "",
     "due": "Son Tarih",
+    "priority": "",
+    "recurrence": "",
     "scheduled": "Zamanlanmış",
-    "start": "Başlangıç"
+    "start": "Başlangıç",
+    "status": ""
   }
 }

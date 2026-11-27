@@ -7,6 +7,7 @@ import type { Task } from 'Task/Task';
 import { StatusRegistry } from 'Statuses/StatusRegistry';
 import { Status } from 'Statuses/Status';
 import { OptionsModal } from 'Obsidian/OptionsModal';
+import { i18n } from 'i18n/i18n';
 
 export interface TaskModalParams {
     app: App;
@@ -41,7 +42,7 @@ export class TaskModal extends Modal {
     }
 
     public onOpen(): void {
-        this.titleEl.setText('Create or edit Task');
+        this.titleEl.setText(i18n.t('modals.editTask.title'));
         this.modalEl.addClass('tasks-edit-modal-container');
 
         const optionsButton = this.modalEl.createEl('button', {

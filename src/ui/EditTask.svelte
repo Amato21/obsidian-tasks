@@ -9,6 +9,7 @@
     import DateEditor from './DateEditor.svelte';
     import Dependency from './Dependency.svelte';
     import { EditableTask } from './EditableTask';
+    import { editTaskText } from './EditTaskText';
     import { focusOnceClearOfKeyboard, labelContentWithAccessKey } from './EditTaskHelpers';
     import PriorityEditor from './PriorityEditor.svelte';
     import RecurrenceEditor from './RecurrenceEditor.svelte';
@@ -29,6 +30,8 @@
         createdDateSymbol,
         doneDateSymbol,
     } = TASK_FORMATS.tasksPluginEmoji.taskSerializer.symbols;
+
+    const text = editTaskText();
 
     let descriptionInput: HTMLTextAreaElement;
 
@@ -142,14 +145,14 @@ Availability of access keys:
     <!--  Description  -->
     <!-- --------------------------------------------------------------------------- -->
     <section class="tasks-modal-description-section">
-        <label for="description">{@html labelContentWithAccessKey('Description', accesskey('t'))}</label>
+        <label for="description">{@html labelContentWithAccessKey(text.description, accesskey('t'))}</label>
         <!-- svelte-ignore a11y-accesskey -->
         <textarea
             bind:value={editableTask.description}
             bind:this={descriptionInput}
             id="description"
             class="tasks-modal-description"
-            placeholder="Take out the trash"
+            placeholder={text.descriptionPlaceholder}
             accesskey={accesskey('t')}
             on:keydown={_onDescriptionKeyDown}
             on:paste={_removeLinebreaksFromDescription}
@@ -233,7 +236,7 @@ Availability of access keys:
                 {#if isShownInEditModal.due || isShownInEditModal.scheduled || isShownInEditModal.start}
                     <div class="future-dates-only" id="only-future-dates">
                         <label for="forwardOnly"
-                            >{@html labelContentWithAccessKey('Only future dates:', accesskey('f'))}</label
+                            >{@html labelContentWithAccessKey(text.onlyFutureDates, accesskey('f'))}</label
                         >
                         <!-- svelte-ignore a11y-accesskey -->
                         <input
@@ -264,13 +267,13 @@ Availability of access keys:
                                 <Dependency
                                     id="before_this"
                                     type="blockedBy"
-                                    labelText="Before this"
+                                    labelText={text.beforeThis}
                                     {task}
                                     {editableTask}
                                     {allTasks}
                                     {_onDescriptionKeyDown}
                                     accesskey={accesskey('b')}
-                                    placeholder="Search for tasks that the task being edited depends on..."
+                                    placeholder={text.beforeThisPlaceholder}
                                 />
                             {:else if field === 'after_this'}
                                 <!-- --------------------------------------------------------------------------- -->
@@ -279,19 +282,19 @@ Availability of access keys:
                                 <Dependency
                                     id="after_this"
                                     type="blocking"
-                                    labelText="After this"
+                                    labelText={text.afterThis}
                                     {task}
                                     {editableTask}
                                     {allTasks}
                                     {_onDescriptionKeyDown}
                                     accesskey={accesskey('e')}
-                                    placeholder="Search for tasks that depend on this task being done..."
+                                    placeholder={text.afterThisPlaceholder}
                                 />
                             {/if}
                         {/if}
                     {/each}
                 {:else}
-                    <div><i>Blocking and blocked by fields are disabled when vault tasks is empty</i></div>
+                    <div><i>{text.dependenciesDisabled}</i></div>
                 {/if}
             </section>
             {#if !isLastGroup && (isShownInEditModal.before_this || isShownInEditModal.after_this)}
@@ -369,7 +372,7 @@ Availability of access keys:
     not affect the click itself, nor keyboard activation.
     -->
     <section class="tasks-modal-button-section">
-        <button disabled={!formIsValid} type="submit" class="mod-cta" on:mousedown|preventDefault>Apply </button>
-        <button type="button" on:click={_onClose} on:mousedown|preventDefault>Cancel</button>
+        <button disabled={!formIsValid} type="submit" class="mod-cta" on:mousedown|preventDefault>{text.apply} </button>
+        <button type="button" on:click={_onClose} on:mousedown|preventDefault>{text.cancel}</button>
     </section>
 </form>

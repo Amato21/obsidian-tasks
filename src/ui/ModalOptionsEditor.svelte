@@ -7,6 +7,7 @@
         editModalFieldGroups,
     } from '../Config/EditModalShowSettings';
     import { settingsStore } from './SettingsStore';
+    import { editModalFieldName, editTaskOptionsText } from './EditTaskText';
 
     export let onSave: () => void;
     export let onClose: () => void;
@@ -35,10 +36,7 @@
         groups = editModalFieldGroups.map((group) => [...group]);
     };
 
-    // Helper to format field names for display
-    const formatFieldName = (fieldName: string): string => {
-        return fieldName.charAt(0).toUpperCase() + fieldName.slice(1).replace('_', ' ');
-    };
+    const text = editTaskOptionsText();
 
     const icon = (node: HTMLElement, iconId: string) => setIcon(node, iconId);
 
@@ -140,7 +138,7 @@
                 <button
                     type="button"
                     class="tasks-options-modal-handle clickable-icon"
-                    aria-label="Drag to rearrange group"
+                    aria-label={text.dragToRearrangeGroup}
                     use:icon={'grip-vertical'}
                     on:pointerdown={(event) => onHandlePointerDown(event, moveGroup)}
                     on:keydown={(event) => onHandleKeyDown(event, moveGroup)}
@@ -155,13 +153,13 @@
                                     id={fieldName}
                                     on:change={onChange(fieldName)}
                                 />
-                                <span>{formatFieldName(fieldName)}</span>
+                                <span>{editModalFieldName(fieldName)}</span>
                             </label>
                             {#if group.length > 1}
                                 <button
                                     type="button"
                                     class="tasks-options-modal-handle clickable-icon"
-                                    aria-label="Drag to rearrange"
+                                    aria-label={text.dragToRearrange}
                                     use:icon={'menu'}
                                     on:pointerdown={(event) => onHandlePointerDown(event, moveField(group))}
                                     on:keydown={(event) => onHandleKeyDown(event, moveField(group))}
@@ -179,8 +177,8 @@
     </div>
 
     <div class="tasks-options-modal-footer">
-        <button type="button" class="tasks-options-modal-reset" on:click={onResetOrder}>Reset order</button>
-        <button type="button" class="mod-cta" on:click={_onSave}>Apply</button>
-        <button type="button" on:click={onClose}>Cancel</button>
+        <button type="button" class="tasks-options-modal-reset" on:click={onResetOrder}>{text.resetOrder}</button>
+        <button type="button" class="mod-cta" on:click={_onSave}>{text.apply}</button>
+        <button type="button" on:click={onClose}>{text.cancel}</button>
     </div>
 </div>

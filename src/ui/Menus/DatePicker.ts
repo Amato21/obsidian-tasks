@@ -3,6 +3,7 @@ import type { Task } from 'Task/Task';
 import { RemoveTaskDate, SetTaskDate } from 'ui/EditInstructions/DateInstructions';
 import type { AllTaskDateFields } from 'DateTime/DateFieldTypes';
 import type { TaskSaver } from 'ui/Menus/TaskEditingMenu';
+import { i18n } from 'i18n/i18n';
 
 interface LocaleWithWeekInfo extends Intl.Locale {
     weekInfo?: { firstDay: number };
@@ -47,12 +48,12 @@ export function promptForDate(
             const buttonContainer = instance.calendarContainer.createDiv({ cls: 'tasks-date-picker-buttons' });
 
             // Create "Clear" button
-            addButton(buttonContainer, instance, task, taskSaver, 'Clear', () => {
+            addButton(buttonContainer, instance, task, taskSaver, i18n.t('datePicker.clear'), () => {
                 return new RemoveTaskDate(dateFieldToEdit, task).apply(task);
             });
 
             // Create "Today" button
-            addButton(buttonContainer, instance, task, taskSaver, 'Today', () => {
+            addButton(buttonContainer, instance, task, taskSaver, i18n.t('datePicker.today'), () => {
                 const today = new Date();
                 return new SetTaskDate(dateFieldToEdit, today).apply(task);
             });

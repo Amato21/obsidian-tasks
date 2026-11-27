@@ -1,5 +1,12 @@
 {
+  "commands": {
+    "addQueryFileDefaultsProperties": "",
+    "createOrEditTask": "",
+    "quickSearch": "",
+    "toggleTaskDone": ""
+  },
   "common": {
+    "apply": "",
     "cancel": "Abbrechen",
     "edit": "Bearbeiten",
     "moreInfo": "Mehr Infos",
@@ -7,9 +14,80 @@
     "reload": "Neu laden",
     "save": "Speichern"
   },
+  "dateFields": {
+    "long": {
+      "cancelled": "",
+      "created": "",
+      "done": "",
+      "due": "",
+      "scheduled": "",
+      "start": ""
+    },
+    "short": {
+      "cancelled": "",
+      "created": "",
+      "done": "",
+      "due": "",
+      "scheduled": "",
+      "start": ""
+    }
+  },
+  "datePicker": {
+    "clear": "",
+    "today": ""
+  },
+  "durations": {
+    "backward": {
+      "day_one": "",
+      "day_other": "",
+      "month_one": "",
+      "month_other": "",
+      "week_one": "",
+      "week_other": "",
+      "year_one": "",
+      "year_other": ""
+    },
+    "forward": {
+      "day_one": "",
+      "day_other": "",
+      "month_one": "",
+      "month_other": "",
+      "week_one": "",
+      "week_other": "",
+      "year_one": "",
+      "year_other": ""
+    }
+  },
   "main": {
     "loadingPlugin": "Lade Plugin: {{name}} v{{version}}",
     "unloadingPlugin": "Entlade Plugin: {{name}} v{{version}}"
+  },
+  "menus": {
+    "dates": {
+      "backdate": "",
+      "cannotRemoveInferredScheduledDate": "",
+      "postpone": "",
+      "relativeToToday": {
+        "inFuture": "",
+        "inPast": "",
+        "today": "",
+        "tomorrow": "",
+        "yesterday": ""
+      },
+      "remove": "",
+      "setDate": ""
+    },
+    "postpone": {
+      "buttonTooltip": ""
+    },
+    "priority": {
+      "changeTo": "",
+      "decrease": "",
+      "increase": ""
+    },
+    "status": {
+      "changeTo": ""
+    }
   },
   "modals": {
     "customStatusModal": {
@@ -52,6 +130,45 @@
         "placeholder": "not done\npath includes Work"
       },
       "title": "Voreinstellung bearbeiten"
+    },
+    "editTask": {
+      "dates": {
+        "onlyFutureDates": "",
+        "placeholder": ""
+      },
+      "dependencies": {
+        "afterThis": {
+          "label": "",
+          "placeholder": ""
+        },
+        "beforeThis": {
+          "label": "",
+          "placeholder": ""
+        },
+        "disabledWhenNoTasks": "",
+        "searchPlaceholder": ""
+      },
+      "description": {
+        "label": "",
+        "placeholder": ""
+      },
+      "priority": {
+        "label": ""
+      },
+      "recurrence": {
+        "label": "",
+        "placeholder": ""
+      },
+      "status": {
+        "label": ""
+      },
+      "title": ""
+    },
+    "editTaskOptions": {
+      "dragToRearrange": "",
+      "dragToRearrangeGroup": "",
+      "resetOrder": "",
+      "title": ""
     }
   },
   "notices": {
@@ -63,7 +180,29 @@
       "line4": "So schließt du die Aufgabe korrekt ab:",
       "line5": "1. Mache deine Änderung am Kontrollkästchen rückgängig.",
       "line6": "2. Klicke dann entweder auf die Aufgabenzeile und führe den Befehl \"{{commandName}}\" aus, oder wechsle zur Leseansicht und klicke dort auf das Kontrollkästchen."
+    },
+    "postpone": {
+      "dateChanged": "",
+      "dateRemoved": "",
+      "requiresDate": ""
+    },
+    "queryFileDefaults": {
+      "allPropertiesPresent": "",
+      "propertiesUpdated": ""
     }
+  },
+  "priorities": {
+    "high": "",
+    "highest": "",
+    "low": "",
+    "lowest": "",
+    "medium": "",
+    "normal": ""
+  },
+  "queryResults": {
+    "clickToEditDate": "",
+    "editTask": "",
+    "rightClickForOptions": ""
   },
   "reports": {
     "statusRegistry": {
@@ -367,8 +506,16 @@
     }
   },
   "taskFields": {
+    "afterThis": "",
+    "beforeThis": "",
+    "cancelled": "",
+    "created": "",
+    "done": "",
     "due": "Fälligkeitsdatum",
+    "priority": "",
+    "recurrence": "",
     "scheduled": "Geplantes Datum",
-    "start": "Startdatum"
+    "start": "Startdatum",
+    "status": ""
   }
 }

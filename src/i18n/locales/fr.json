@@ -1,5 +1,12 @@
 {
+  "commands": {
+    "addQueryFileDefaultsProperties": "Ajouter toutes les propriétés par défaut des requêtes du fichier",
+    "createOrEditTask": "Créer ou modifier une tâche",
+    "quickSearch": "Recherche rapide",
+    "toggleTaskDone": "Basculer l'état terminé de la tâche"
+  },
   "common": {
+    "apply": "Appliquer",
     "cancel": "Annuler",
     "edit": "Modifier",
     "moreInfo": "Plus d'infos",
@@ -7,9 +14,88 @@
     "reload": "Recharger",
     "save": "Sauvegarder"
   },
+  "dateFields": {
+    "long": {
+      "cancelled": "date d'annulation",
+      "created": "date de création",
+      "done": "date de réalisation",
+      "due": "date d'échéance",
+      "scheduled": "date planifiée",
+      "start": "date de début"
+    },
+    "short": {
+      "cancelled": "Annulée",
+      "created": "Créée",
+      "done": "Terminée",
+      "due": "Échéance",
+      "scheduled": "Planifiée",
+      "start": "Début"
+    }
+  },
+  "datePicker": {
+    "clear": "Effacer",
+    "today": "Aujourd'hui"
+  },
+  "durations": {
+    "backward": {
+      "day_many": "{{count}} jours",
+      "day_one": "1 jour",
+      "day_other": "{{count}} jours",
+      "month_many": "{{count}} mois",
+      "month_one": "1 mois",
+      "month_other": "{{count}} mois",
+      "week_many": "{{count}} semaines",
+      "week_one": "1 semaine",
+      "week_other": "{{count}} semaines",
+      "year_many": "{{count}} ans",
+      "year_one": "1 an",
+      "year_other": "{{count}} ans"
+    },
+    "forward": {
+      "day_many": "{{count}} jours",
+      "day_one": "1 jour",
+      "day_other": "{{count}} jours",
+      "month_many": "{{count}} mois",
+      "month_one": "1 mois",
+      "month_other": "{{count}} mois",
+      "week_many": "{{count}} semaines",
+      "week_one": "1 semaine",
+      "week_other": "{{count}} semaines",
+      "year_many": "{{count}} ans",
+      "year_one": "1 an",
+      "year_other": "{{count}} ans"
+    }
+  },
   "main": {
     "loadingPlugin": "Chargement du module : {{name}} v{{version}}",
     "unloadingPlugin": "Déchargement du module : {{name}} v{{version}}"
+  },
+  "menus": {
+    "dates": {
+      "backdate": "Avancer la {{field}} de {{duration}}, au {{date}}",
+      "cannotRemoveInferredScheduledDate": "Impossible de supprimer une date planifiée déduite",
+      "postpone": "Reporter la {{field}} de {{duration}}, au {{date}}",
+      "relativeToToday": {
+        "inFuture": "{{field}} dans {{duration}}, le {{date}}",
+        "inPast": "{{field}} il y a {{duration}}, le {{date}}",
+        "today": "{{field}} aujourd'hui, le {{date}}",
+        "tomorrow": "{{field}} demain, le {{date}}",
+        "yesterday": "{{field}} hier, le {{date}}"
+      },
+      "remove": "Supprimer la {{field}}",
+      "setDate": "Définir la date : {{date}}"
+    },
+    "postpone": {
+      "buttonTooltip": "ℹ️ {{title}} (clic droit pour plus d'options)"
+    },
+    "priority": {
+      "changeTo": "Changer la priorité en : {{priority}}",
+      "decrease": "Diminuer la priorité",
+      "increase": "Augmenter la priorité"
+    },
+    "status": {
+      "changeTo": "Changer le statut en : [{{symbol}}] {{name}}"
+    }
   },
   "modals": {
     "customStatusModal": {
@@ -52,6 +138,45 @@
         "placeholder": "not done\npath includes Work"
       },
       "title": "Modifier le préréglage"
+    },
+    "editTask": {
+      "dates": {
+        "onlyFutureDates": "Dates futures uniquement :",
+        "placeholder": "Essayez « Mon » ou « tm » puis espace"
+      },
+      "dependencies": {
+        "afterThis": {
+          "label": "Bloque",
+          "placeholder": "Rechercher les tâches qui attendent que celle-ci soit terminée..."
+        },
+        "beforeThis": {
+          "label": "Bloquée par",
+          "placeholder": "Rechercher les tâches dont dépend la tâche modifiée..."
+        },
+        "disabledWhenNoTasks": "Les champs de dépendances sont désactivés quand le coffre ne contient aucune tâche",
+        "searchPlaceholder": "Tapez pour rechercher..."
+      },
+      "description": {
+        "label": "Description",
+        "placeholder": "Sortir les poubelles"
+      },
+      "priority": {
+        "label": "Priorité"
+      },
+      "recurrence": {
+        "label": "Récurrence",
+        "placeholder": "Essayez « every day when done »"
+      },
+      "status": {
+        "label": "Statut"
+      },
+      "title": "Créer ou modifier une tâche"
+    },
+    "editTaskOptions": {
+      "dragToRearrange": "Glisser pour réorganiser",
+      "dragToRearrangeGroup": "Glisser pour réorganiser le groupe",
+      "resetOrder": "Réinitialiser l'ordre",
+      "title": "Masquer et réorganiser les champs"
     }
   },
   "notices": {
@@ -63,7 +188,29 @@
       "line4": "Pour compléter la tâche de façon correcte:",
       "line5": "1. Annulez le clic sur la case à cocher.",
       "line6": "2. Puis cliquez sur la ligne de la tâche et lancez la commande \"{{commandName}}\", ou passez en mode Lecture et cliquez de nouveau sur la case à cocher."
+    },
+    "postpone": {
+      "dateChanged": "La {{fieldName}} de la tâche a été changée au {{date}}",
+      "dateRemoved": "La {{fieldName}} de la tâche a été supprimée",
+      "requiresDate": "⚠️ Le report nécessite une date : d'échéance, planifiée ou de début."
+    },
+    "queryFileDefaults": {
+      "allPropertiesPresent": "Toutes les propriétés prises en charge sont déjà présentes.",
+      "propertiesUpdated": "Propriétés mises à jour."
     }
+  },
+  "priorities": {
+    "high": "Haute",
+    "highest": "Très haute",
+    "low": "Basse",
+    "lowest": "Très basse",
+    "medium": "Moyenne",
+    "normal": "Normale"
+  },
+  "queryResults": {
+    "clickToEditDate": "Cliquez pour modifier la {{field}}, clic droit pour plus d'options",
+    "editTask": "Modifier la tâche",
+    "rightClickForOptions": "Clic droit pour les options"
   },
   "reports": {
     "statusRegistry": {
@@ -367,8 +514,16 @@
     }
   },
   "taskFields": {
+    "afterThis": "Bloque",
+    "beforeThis": "Bloquée par",
+    "cancelled": "Date d'annulation",
+    "created": "Date de création",
+    "done": "Date de réalisation",
     "due": "Date d'échéance",
+    "priority": "Priorité",
+    "recurrence": "Récurrence",
     "scheduled": "Date planifiée",
-    "start": "Date de début"
+    "start": "Date de début",
+    "status": "Statut"
   }
 }

@@ -1,5 +1,12 @@
 {
+  "commands": {
+    "addQueryFileDefaultsProperties": "",
+    "createOrEditTask": "",
+    "quickSearch": "",
+    "toggleTaskDone": ""
+  },
   "common": {
+    "apply": "",
     "cancel": "Cancelar",
     "edit": "Editar",
     "moreInfo": "Mais informações",
@@ -7,9 +14,88 @@
     "reload": "Recarregar",
     "save": "Salvar"
   },
+  "dateFields": {
+    "long": {
+      "cancelled": "",
+      "created": "",
+      "done": "",
+      "due": "",
+      "scheduled": "",
+      "start": ""
+    },
+    "short": {
+      "cancelled": "",
+      "created": "",
+      "done": "",
+      "due": "",
+      "scheduled": "",
+      "start": ""
+    }
+  },
+  "datePicker": {
+    "clear": "",
+    "today": ""
+  },
+  "durations": {
+    "backward": {
+      "day_many": "",
+      "day_one": "",
+      "day_other": "",
+      "month_many": "",
+      "month_one": "",
+      "month_other": "",
+      "week_many": "",
+      "week_one": "",
+      "week_other": "",
+      "year_many": "",
+      "year_one": "",
+      "year_other": ""
+    },
+    "forward": {
+      "day_many": "",
+      "day_one": "",
+      "day_other": "",
+      "month_many": "",
+      "month_one": "",
+      "month_other": "",
+      "week_many": "",
+      "week_one": "",
+      "week_other": "",
+      "year_many": "",
+      "year_one": "",
+      "year_other": ""
+    }
+  },
   "main": {
     "loadingPlugin": "Carregando plugin: {{name}} v{{version}}",
     "unloadingPlugin": "Descarregando plugin: {{name}} v{{version}}"
+  },
+  "menus": {
+    "dates": {
+      "backdate": "",
+      "cannotRemoveInferredScheduledDate": "",
+      "postpone": "",
+      "relativeToToday": {
+        "inFuture": "",
+        "inPast": "",
+        "today": "",
+        "tomorrow": "",
+        "yesterday": ""
+      },
+      "remove": "",
+      "setDate": ""
+    },
+    "postpone": {
+      "buttonTooltip": ""
+    },
+    "priority": {
+      "changeTo": "",
+      "decrease": "",
+      "increase": ""
+    },
+    "status": {
+      "changeTo": ""
+    }
   },
   "modals": {
     "customStatusModal": {
@@ -52,6 +138,45 @@
         "placeholder": "not done\npath includes Work"
       },
       "title": "Editar predefinição"
+    },
+    "editTask": {
+      "dates": {
+        "onlyFutureDates": "",
+        "placeholder": ""
+      },
+      "dependencies": {
+        "afterThis": {
+          "label": "",
+          "placeholder": ""
+        },
+        "beforeThis": {
+          "label": "",
+          "placeholder": ""
+        },
+        "disabledWhenNoTasks": "",
+        "searchPlaceholder": ""
+      },
+      "description": {
+        "label": "",
+        "placeholder": ""
+      },
+      "priority": {
+        "label": ""
+      },
+      "recurrence": {
+        "label": "",
+        "placeholder": ""
+      },
+      "status": {
+        "label": ""
+      },
+      "title": ""
+    },
+    "editTaskOptions": {
+      "dragToRearrange": "",
+      "dragToRearrangeGroup": "",
+      "resetOrder": "",
+      "title": ""
     }
   },
   "notices": {
@@ -63,7 +188,29 @@
       "line4": "Para concluir a tarefa corretamente:",
       "line5": "1. Desfaça a alteração da caixa de seleção.",
       "line6": "2. Em seguida, clique na linha da tarefa e execute o comando \"{{commandName}}\", ou alterne para a Visualização de leitura e clique na caixa de seleção lá."
+    },
+    "postpone": {
+      "dateChanged": "",
+      "dateRemoved": "",
+      "requiresDate": ""
+    },
+    "queryFileDefaults": {
+      "allPropertiesPresent": "",
+      "propertiesUpdated": ""
     }
+  },
+  "priorities": {
+    "high": "",
+    "highest": "",
+    "low": "",
+    "lowest": "",
+    "medium": "",
+    "normal": ""
+  },
+  "queryResults": {
+    "clickToEditDate": "",
+    "editTask": "",
+    "rightClickForOptions": ""
   },
   "reports": {
     "statusRegistry": {
@@ -367,8 +514,16 @@
     }
   },
   "taskFields": {
+    "afterThis": "",
+    "beforeThis": "",
+    "cancelled": "",
+    "created": "",
+    "done": "",
     "due": "Vencimento",
+    "priority": "",
+    "recurrence": "",
     "scheduled": "Agendamento",
-    "start": "Início"
+    "start": "Início",
+    "status": ""
   }
 }

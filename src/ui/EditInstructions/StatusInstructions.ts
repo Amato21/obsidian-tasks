@@ -4,6 +4,7 @@ import type { Task } from 'Task/Task';
 import type { StatusRegistry } from 'Statuses/StatusRegistry';
 import { StatusSettings } from 'Config/StatusSettings';
 import { BaseTaskEditingInstruction } from 'ui/EditInstructions/BaseTaskEditingInstruction';
+import { i18n } from 'i18n/i18n';
 
 /**
  * An instruction class, for editing a {@link Task} object's {@link Status}.
@@ -26,8 +27,7 @@ export class SetStatus extends BaseTaskEditingInstruction {
     }
 
     public instructionDisplayName(): string {
-        const commonTitle = 'Change status to:';
-        return `${commonTitle} [${this.newStatus.symbol}] ${this.newStatus.name}`;
+        return i18n.t('menus.status.changeTo', { symbol: this.newStatus.symbol, name: this.newStatus.name });
     }
 
     public isCheckedForTask(task: Task): boolean {

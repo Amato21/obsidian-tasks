@@ -1,5 +1,12 @@
 {
+  "commands": {
+    "addQueryFileDefaultsProperties": "",
+    "createOrEditTask": "",
+    "quickSearch": "",
+    "toggleTaskDone": ""
+  },
   "common": {
+    "apply": "",
     "cancel": "Скасувати",
     "edit": "Редагувати",
     "moreInfo": "Докладніше",
@@ -7,9 +14,96 @@
     "reload": "Перезавантажити",
     "save": "Зберегти"
   },
+  "dateFields": {
+    "long": {
+      "cancelled": "",
+      "created": "",
+      "done": "",
+      "due": "",
+      "scheduled": "",
+      "start": ""
+    },
+    "short": {
+      "cancelled": "",
+      "created": "",
+      "done": "",
+      "due": "",
+      "scheduled": "",
+      "start": ""
+    }
+  },
+  "datePicker": {
+    "clear": "",
+    "today": ""
+  },
+  "durations": {
+    "backward": {
+      "day_few": "",
+      "day_many": "",
+      "day_one": "",
+      "day_other": "",
+      "month_few": "",
+      "month_many": "",
+      "month_one": "",
+      "month_other": "",
+      "week_few": "",
+      "week_many": "",
+      "week_one": "",
+      "week_other": "",
+      "year_few": "",
+      "year_many": "",
+      "year_one": "",
+      "year_other": ""
+    },
+    "forward": {
+      "day_few": "",
+      "day_many": "",
+      "day_one": "",
+      "day_other": "",
+      "month_few": "",
+      "month_many": "",
+      "month_one": "",
+      "month_other": "",
+      "week_few": "",
+      "week_many": "",
+      "week_one": "",
+      "week_other": "",
+      "year_few": "",
+      "year_many": "",
+      "year_one": "",
+      "year_other": ""
+    }
+  },
   "main": {
     "loadingPlugin": "Завантаження плагіна: {{name}} v{{version}}",
     "unloadingPlugin": "Вивантаження плагіна: {{name}} v{{version}}"
+  },
+  "menus": {
+    "dates": {
+      "backdate": "",
+      "cannotRemoveInferredScheduledDate": "",
+      "postpone": "",
+      "relativeToToday": {
+        "inFuture": "",
+        "inPast": "",
+        "today": "",
+        "tomorrow": "",
+        "yesterday": ""
+      },
+      "remove": "",
+      "setDate": ""
+    },
+    "postpone": {
+      "buttonTooltip": ""
+    },
+    "priority": {
+      "changeTo": "",
+      "decrease": "",
+      "increase": ""
+    },
+    "status": {
+      "changeTo": ""
+    }
   },
   "modals": {
     "customStatusModal": {
@@ -52,6 +146,45 @@
         "placeholder": "not done\npath includes Work"
       },
       "title": "Редагувати пресет"
+    },
+    "editTask": {
+      "dates": {
+        "onlyFutureDates": "",
+        "placeholder": ""
+      },
+      "dependencies": {
+        "afterThis": {
+          "label": "",
+          "placeholder": ""
+        },
+        "beforeThis": {
+          "label": "",
+          "placeholder": ""
+        },
+        "disabledWhenNoTasks": "",
+        "searchPlaceholder": ""
+      },
+      "description": {
+        "label": "",
+        "placeholder": ""
+      },
+      "priority": {
+        "label": ""
+      },
+      "recurrence": {
+        "label": "",
+        "placeholder": ""
+      },
+      "status": {
+        "label": ""
+      },
+      "title": ""
+    },
+    "editTaskOptions": {
+      "dragToRearrange": "",
+      "dragToRearrangeGroup": "",
+      "resetOrder": "",
+      "title": ""
     }
   },
   "notices": {
@@ -63,7 +196,29 @@
       "line4": "Щоб правильно завершити задачу:",
       "line5": "1. Скасуйте зміну прапорця.",
       "line6": "2. Потім або натисніть рядок задачі й виконайте команду \"{{commandName}}\", або перейдіть у режим читання та натисніть прапорець там."
+    },
+    "postpone": {
+      "dateChanged": "",
+      "dateRemoved": "",
+      "requiresDate": ""
+    },
+    "queryFileDefaults": {
+      "allPropertiesPresent": "",
+      "propertiesUpdated": ""
     }
+  },
+  "priorities": {
+    "high": "",
+    "highest": "",
+    "low": "",
+    "lowest": "",
+    "medium": "",
+    "normal": ""
+  },
+  "queryResults": {
+    "clickToEditDate": "",
+    "editTask": "",
+    "rightClickForOptions": ""
   },
   "reports": {
     "statusRegistry": {
@@ -367,8 +522,16 @@
     }
   },
   "taskFields": {
+    "afterThis": "",
+    "beforeThis": "",
+    "cancelled": "",
+    "created": "",
+    "done": "",
     "due": "Термін",
+    "priority": "",
+    "recurrence": "",
     "scheduled": "Заплановано",
-    "start": "Початок"
+    "start": "Початок",
+    "status": ""
   }
 }

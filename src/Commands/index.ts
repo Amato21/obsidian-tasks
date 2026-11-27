@@ -8,8 +8,15 @@ import { toggleDone } from 'Commands/ToggleDone';
 import { ensureQueryFileDefaultsInFrontmatter } from 'Commands/AddQueryFileDefaultsProperties';
 import { createSetStatusCommands } from 'Commands/ChangeStatusCommands';
 import { createSetPriorityCommands } from 'Commands/ChangePriorityCommands';
+import { i18n } from 'i18n/i18n';
 
-export const ToggleTaskDoneCommandName = 'Toggle task done';
+/**
+ * The translated name of the 'Toggle task done' command.
+ * This is a function, not a constant, because translations are only available once the plugin has loaded.
+ */
+export function toggleTaskDoneCommandName(): string {
+    return i18n.t('commands.toggleTaskDone');
+}
 
 export class Commands {
     private readonly plugin: TasksPlugin;
@@ -23,7 +30,7 @@ export class Commands {
 
         plugin.addCommand({
             id: 'edit-task',
-            name: 'Create or edit task',
+            name: i18n.t('commands.createOrEditTask'),
             icon: 'pencil',
             editorCheckCallback: (checking: boolean, editor: Editor, view: MarkdownView | MarkdownFileInfo) => {
                 // TODO Need to explore what happens if a tasks code block is rendered before the Cache has been created.
@@ -40,14 +47,14 @@ export class Commands {
 
         plugin.addCommand({
             id: 'toggle-done',
-            name: ToggleTaskDoneCommandName,
+            name: toggleTaskDoneCommandName(),
             icon: 'check-in-circle',
             editorCheckCallback: toggleDone,
         });
 
         plugin.addCommand({
             id: 'quick-search',
-            name: 'Quick search',
+            name: i18n.t('commands.quickSearch'),
             icon: 'search',
             callback: () =>
                 new QuickSearchTasksModal(
@@ -59,7 +66,7 @@ export class Commands {
 
         plugin.addCommand({
             id: 'add-query-file-defaults-properties',
-            name: 'Add all Query File Defaults properties',
+            name: i18n.t('commands.addQueryFileDefaultsProperties'),
             icon: 'settings',
             checkCallback: (checking: boolean) => {
                 const activeFile = this.app.workspace.getActiveFile();

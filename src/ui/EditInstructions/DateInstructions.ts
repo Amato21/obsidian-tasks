@@ -5,6 +5,7 @@ import { TasksDate } from 'DateTime/TasksDate';
 import type { TaskEditingInstruction } from 'ui/EditInstructions/TaskEditingInstruction';
 import { MenuDividerInstruction } from 'ui/EditInstructions/MenuDividerInstruction';
 import { BaseTaskEditingInstruction } from 'ui/EditInstructions/BaseTaskEditingInstruction';
+import { i18n } from 'i18n/i18n';
 
 /**
  * An instruction to set a date field to an absolute date.
@@ -20,7 +21,7 @@ export class SetTaskDate extends BaseTaskEditingInstruction {
         super();
         this.newDate = date;
         this.dateFieldToEdit = dateFieldToEdit;
-        this.displayName = displayName ?? `Set Date: ${this.newDate.toDateString()}`;
+        this.displayName = displayName ?? i18n.t('menus.dates.setDate', { date: this.newDate.toDateString() });
     }
 
     public apply(task: Task): Task[] {

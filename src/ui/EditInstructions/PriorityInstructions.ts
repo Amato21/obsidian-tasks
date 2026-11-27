@@ -3,6 +3,8 @@ import { PriorityTools } from 'lib/PriorityTools';
 import { Priority } from 'Task/Priority';
 import type { TaskEditingInstruction } from 'ui/EditInstructions/TaskEditingInstruction';
 import { BaseTaskEditingInstruction } from 'ui/EditInstructions/BaseTaskEditingInstruction';
+import { i18n } from 'i18n/i18n';
+import { priorityDisplayName } from 'i18n/TaskFieldNames';
 
 /**
  * An instruction class, for editing a {@link Task} object's {@link Priority}.
@@ -30,7 +32,7 @@ export class SetPriority extends BaseTaskEditingInstruction {
     }
 
     public instructionDisplayName(): string {
-        return `Change Priority to: ${PriorityTools.priorityNameUsingNormal(this.newPriority)}`;
+        return i18n.t('menus.priority.changeTo', { priority: priorityDisplayName(this.newPriority) });
     }
 
     public isCheckedForTask(task: Task) {
@@ -75,7 +77,7 @@ export class ShiftPriority extends BaseTaskEditingInstruction {
     }
 
     public instructionDisplayName(): string {
-        return this.direction === 'increase' ? 'Increase Priority' : 'Decrease Priority';
+        return this.direction === 'increase' ? i18n.t('menus.priority.increase') : i18n.t('menus.priority.decrease');
     }
 
     public isCheckedForTask(_task: Task): boolean {

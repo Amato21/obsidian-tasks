@@ -2,7 +2,8 @@ import { type App, Component, MarkdownRenderer } from 'obsidian';
 import { GlobalFilter } from 'Config/GlobalFilter';
 import { TASK_FORMATS, getSettings } from 'Config/Settings';
 import type { AllTaskDateFields } from 'DateTime/DateFieldTypes';
-import { splitDateText } from 'DateTime/Postponer';
+import { i18n } from 'i18n/i18n';
+import { dateFieldLongName } from 'i18n/TaskFieldNames';
 import type { QueryLayoutOptions } from 'Layout/QueryLayoutOptions';
 import { TaskLayoutComponent, type TaskLayoutOptions } from 'Layout/TaskLayoutOptions';
 import { replaceTaskWithTasks } from 'Obsidian/File';
@@ -186,7 +187,7 @@ export class TaskLineRenderer {
             checkbox.addEventListener('contextmenu', (ev: MouseEvent) => {
                 showMenu(ev, new StatusMenu(StatusRegistry.getInstance(), task));
             });
-            checkbox.setAttribute('title', 'Right-click for options');
+            checkbox.setAttribute('title', i18n.t('queryResults.rightClickForOptions'));
         }
 
         li.prepend(checkbox);
@@ -252,7 +253,7 @@ export class TaskLineRenderer {
                     });
                     span.setAttribute(
                         'title',
-                        `Click to edit ${splitDateText(componentDateField)}, Right-click for more options`,
+                        i18n.t('queryResults.clickToEditDate', { field: dateFieldLongName(componentDateField) }),
                     );
                 }
             }

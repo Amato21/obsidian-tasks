@@ -4,6 +4,7 @@
     import type { EditableTask } from './EditableTask';
     import { descriptionAdjustedForDependencySearch, searchForCandidateTasksForDependency } from './DependencyHelpers';
     import { labelContentWithAccessKey } from './EditTaskHelpers';
+    import { editTaskText } from './EditTaskText';
 
     export let task: Task;
     export let editableTask: EditableTask;
@@ -13,7 +14,7 @@
     export let type: 'blocking' | 'blockedBy';
     export let labelText: string;
     export let accesskey: string | null;
-    export let placeholder: string = 'Type to search...';
+    export let placeholder: string = editTaskText().dependencySearchPlaceholder;
 
     let search: string = '';
     let searchResults: Task[] | null = null;

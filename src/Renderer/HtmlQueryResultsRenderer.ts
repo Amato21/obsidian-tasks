@@ -1,5 +1,6 @@
 import type { App, Component, TFile } from 'obsidian';
 import { getSettings } from 'Config/Settings';
+import { i18n } from 'i18n/i18n';
 import { postponeButtonTitle, shouldShowPostponeButton } from 'DateTime/Postponer';
 import type { IQuery } from 'IQuery';
 import { QueryLayout } from 'Layout/QueryLayout';
@@ -204,7 +205,7 @@ export class HtmlQueryResultsRenderer extends QueryResultsRendererBase {
     private addEditButton(listItem: HTMLElement, task: Task) {
         const editTaskPencil = listItem.createEl('a');
         editTaskPencil.classList.add('tasks-edit');
-        editTaskPencil.title = 'Edit task';
+        editTaskPencil.title = i18n.t('queryResults.editTask');
         editTaskPencil.href = '#';
 
         editTaskPencil.addEventListener('click', (event: MouseEvent) =>

@@ -1,9 +1,10 @@
 import { getSettings } from 'Config/Settings';
-import { capitalizeFirstLetter } from 'lib/StringHelpers';
 import { Task } from 'Task/Task';
 import { DateFallback } from 'DateTime/DateFallback';
 import { TasksDate } from 'DateTime/TasksDate';
 import type { AllTaskDateFields, HappensDate } from 'DateTime/DateFieldTypes';
+import { i18n } from 'i18n/i18n';
+import { dateFieldLongName, dateFieldShortName, durationText } from 'i18n/TaskFieldNames';
 
 export function shouldShowPostponeButton(task: Task) {
     // don't postpone if any invalid dates
@@ -123,18 +124,21 @@ function createTaskFromDate(task: Task, dateFieldToPostpone: HappensDate, postpo
 }
 
 export function postponementSuccessMessage(postponedDate: Moment | null, dateFieldToPostpone: HappensDate) {
+    // 'field' is the property name, such as 'dueDate', as in the original English text.
+    // 'fieldName' is the translated name, such as 'due date', for use in other languages.
+    const fieldNames = { field: dateFieldToPostpone, fieldName: dateFieldLongName(dateFieldToPostpone) };
     // TODO all logic for invalid dates
     if (postponedDate) {
         const postponedDateString = postponedDate?.format('DD MMM YYYY');
-        return `Task's ${dateFieldToPostpone} changed to ${postponedDateString}`;
+        return i18n.t('notices.postpone.dateChanged', { ...fieldNames, date: postponedDateString });
     } else {
-        return `Task's ${dateFieldToPostpone} removed`;
+        return i18n.t('notices.postpone.dateRemoved', fieldNames);
     }
 }
 
 export function postponeButtonTitle(task: Task, amount: number, timeUnit: moment.unitOfTime.DurationConstructor) {
     const buttonText = postponeMenuItemTitle(task, amount, timeUnit);
-    return `ℹ️ ${buttonText} (right-click for more options)`;
+    return i18n.t('menus.postpone.buttonTooltip', { title: buttonText });
 }
 
 /**
@@ -180,18 +184,10 @@ export function removeDateMenuItemTitle(task: Task, _amount: number, _timeUnit: 
 
 export function removeDateMenuItemTitleForField(updatedDateType: AllTaskDateFields, task: Task) {
     if (updatedDateType === 'scheduledDate' && task.scheduledDateIsInferred) {
-        return 'Cannot remove inferred scheduled date';
+        return i18n.t('menus.dates.cannotRemoveInferredScheduledDate');
     } else {
-        return `Remove ${splitDateText(updatedDateType)}`;
+        return i18n.t('menus.dates.remove', { field: dateFieldLongName(updatedDateType) });
     }
-}
-
-function prettyPrintDateFieldName(updatedDateType: AllTaskDateFields) {
-    return capitalizeFirstLetter(updatedDateType.replace('Date', ''));
-}
-
-export function splitDateText(updatedDateType: AllTaskDateFields) {
-    return updatedDateType.replace('Date', ' date');
 }
 
 export function postponeMenuItemTitleFromDate(
@@ -202,23 +198,35 @@ export function postponeMenuItemTitleFromDate(
 ) {
     const postponedDate = new TasksDate(dateToUpdate).postpone(timeUnit, amount);
     const formattedNewDate = postponedDate.format('ddd Do MMM');
+    const isSingleDay = String(timeUnit) === 'day';
 
-    const amountOrArticle = amount != 1 ? Math.abs(amount) : 'a';
     if (dateToUpdate.isSameOrBefore(window.moment(), 'day')) {
-        const updatedDateDisplayText = prettyPrintDateFieldName(updatedDateType);
-        const title =
-            amount >= 0
-                ? `${updatedDateDisplayText} in ${amountOrArticle} ${timeUnit}, on ${formattedNewDate}`
-                : `${updatedDateDisplayText} ${amountOrArticle} ${timeUnit} ago, on ${formattedNewDate}`;
-        return title
-            .replace(' 1 day ago', ' yesterday')
-            .replace(' in 0 days', ' today')
-            .replace('in a day', 'tomorrow');
+        const field = dateFieldShortName(updatedDateType);
+        const options = { field, date: formattedNewDate };
+        if (amount === 0) {
+            return i18n.t('menus.dates.relativeToToday.today', options);
+        }
+        if (amount === 1 && isSingleDay) {
+            return i18n.t('menus.dates.relativeToToday.tomorrow', options);
+        }
+        if (amount === -1 && isSingleDay) {
+            return i18n.t('menus.dates.relativeToToday.yesterday', options);
+        }
+        return amount > 0
+            ? i18n.t('menus.dates.relativeToToday.inFuture', {
+                  ...options,
+                  duration: durationText(amount, timeUnit, 'forward'),
+              })
+            : i18n.t('menus.dates.relativeToToday.inPast', {
+                  ...options,
+                  duration: durationText(amount, timeUnit, 'backward'),
+              });
     }
-    const updatedDateDisplayText = splitDateText(updatedDateType);
+
+    const options = { field: dateFieldLongName(updatedDateType), date: formattedNewDate };
     if (amount >= 0) {
-        return `Postpone ${updatedDateDisplayText} by ${amountOrArticle} ${timeUnit}, to ${formattedNewDate}`;
+        return i18n.t('menus.dates.postpone', { ...options, duration: durationText(amount, timeUnit, 'forward') });
     } else {
-        return `Backdate ${updatedDateDisplayText} by ${amountOrArticle} ${timeUnit}, to ${formattedNewDate}`;
+        return i18n.t('menus.dates.backdate', { ...options, duration: durationText(amount, timeUnit, 'backward') });
     }
 }

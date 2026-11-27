@@ -13,6 +13,7 @@ import {
 } from 'DateTime/Postponer';
 import type { HappensDate } from 'DateTime/DateFieldTypes';
 import { TaskEditingMenu, type TaskSaver, defaultTaskSaver } from 'ui/Menus/TaskEditingMenu';
+import { i18n } from 'i18n/i18n';
 
 type NamingFunction = (task: Task, amount: number, timeUnit: unitOfTime.DurationConstructor) => string;
 
@@ -102,7 +103,7 @@ export class PostponeMenu extends TaskEditingMenu {
     ) {
         const dateFieldToPostpone = getDateFieldToPostpone(task);
         if (dateFieldToPostpone === null) {
-            const errorMessage = '⚠️ Postponement requires a date: due, scheduled or start.';
+            const errorMessage = i18n.t('notices.postpone.requiresDate');
             return new Notice(errorMessage, 10000);
         }
 
